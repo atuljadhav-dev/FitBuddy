@@ -1,23 +1,21 @@
-import Login from "./pages/Login";
-import SignUp from "./pages/SignUp";
+import Login from "../pages/Login";
+import SignUp from "../pages/SignUp";
 import "./App.css";
 import { Route, Routes, Navigate } from "react-router-dom";
-import Home from "./pages/Home";
-import Diet from "./pages/Diet";
-import Data from "./pages/Data";
-import Workout from "./pages/Workout";
-import Schedule from "./pages/Schedule";
-import WorkOutDisplay from "./pages/WorkOutDisplay";
-import DietDisplay from "./pages/DietDisplay";
-import PageNotFound from "./pages/PageNotFound";
-import Profile from "./pages/Profile";
-import Introduction from "./pages/Introduction";
-import Footer from "./components/Footer";
-import Header from "./components/Header";
-import { auth, db } from "./Firebase";
+import Home from "../pages/Home";
+import Diet from "../pages/Diet";
+import Data from "../pages/Data";
+import Workout from "../pages/Workout";
+import Schedule from "../pages/Schedule";
+import WorkOutDisplay from "../pages/WorkOutDisplay";
+import DietDisplay from "../pages/DietDisplay";
+import PageNotFound from "../pages/PageNotFound";
+import Profile from "../pages/Profile";
+import Introduction from "../pages/Introduction";
+import { auth, db } from "../Firebase";
 import { useContext, useEffect, useState } from "react";
 import { onAuthStateChanged } from "firebase/auth";
-import { DataContext } from "./DataContext";
+import { DataContext } from "../DataContext";
 import { get, ref } from "firebase/database";
 
 function App() {
@@ -43,7 +41,6 @@ function App() {
 
     return (
         <>
-            
             <Routes>
                 <Route path="/" element={<Introduction />} />
                 <Route path="/signup" element={<SignUp />} />

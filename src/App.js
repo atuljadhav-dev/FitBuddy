@@ -19,6 +19,7 @@ import { onAuthStateChanged } from "firebase/auth";
 import { DataContext } from "./DataContext";
 import { get, ref } from "firebase/database";
 import FitnessActivity from "./pages/FitnessActivity";
+import Bot from "./Bot/Bot";
 
 function App() {
     const [user, setUser] = useState();
@@ -38,14 +39,27 @@ function App() {
         });
     }, []);
     if (loading) {
-        return <div  style={{height:"100vh",display:"flex",justifyContent:"center",alignItems:"center", fontSize:"50px", fontWeight:"600" }}>Loading...</div>; //  Show loading indicator
+        return (
+            <div
+                style={{
+                    height: "100vh",
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    fontSize: "50px",
+                    fontWeight: "600",
+                }}>
+                Loading...
+            </div>
+        ); //  Show loading indicator
     }
 
     return (
         <>
             {user ? (
                 <>
-                    <Header />             
+                    <Header />
+                    <Bot />
                 </>
             ) : (
                 <></>
@@ -75,11 +89,15 @@ function App() {
                                 path="/workout/:id"
                                 element={<WorkOutDisplay />}
                             />
-                            <Route path="/activity" element={<FitnessActivity />} />
+                            <Route
+                                path="/activity"
+                                element={<FitnessActivity />}
+                            />
                             <Route path="/diet/:id" element={<DietDisplay />} />
                             <Route path="/schedule" element={<Schedule />} />
                             <Route path="/profile" element={<Profile />} />
                             <Route path="/*" element={<PageNotFound />} />
+                            
                         </>
                     )
                 ) : null}

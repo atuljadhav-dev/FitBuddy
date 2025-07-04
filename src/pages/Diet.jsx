@@ -19,9 +19,10 @@ const Diet = () => {
     });
     const time = finalData.map((food) => food.time);
     const uniqueTimes = [...new Set(time)];
+    
     const [showTime, setShowTime] = useState("early morning");
     const [showData, setShowData] = useState(
-        finalData.filter((food) => food.time == showTime)
+        finalData.filter((food) => food.time === showTime)
     );
     const [dataNo, setDataNo]=useState(0);
     const handleClick = (time) => {
