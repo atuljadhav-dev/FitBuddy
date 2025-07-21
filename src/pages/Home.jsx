@@ -26,11 +26,8 @@ const Home = () => {
             <div className="home_icon">
                 <div className="fit_buddy">
                     <h1 className="home_h1">FITNESS BUDDY</h1>
-                    
                     <pre className="home_h2">
-                        {" "}
-                        "Y O U R F I T N E S S J O U R N E Y S T A R T S H E R E
-                        !"
+                        "YOUR FITNESS JOURNEY STARTS HERE!"
                     </pre>
                 </div>
                 <div className="f1">

@@ -20,6 +20,7 @@ import { DataContext } from "./DataContext";
 import { get, ref } from "firebase/database";
 import FitnessActivity from "./pages/FitnessActivity";
 import Bot from "./Bot/Bot";
+import { ToastContainer } from "react-toastify";
 
 function App() {
     const [user, setUser] = useState();
@@ -102,6 +103,7 @@ function App() {
                     )
                 ) : null}
             </Routes>
+            <ToastContainer/>
         </>
     );
 }

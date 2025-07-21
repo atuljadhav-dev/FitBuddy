@@ -1,5 +1,4 @@
-import { useContext } from "react";
-import { DataContext } from "../DataContext";
+
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faUser } from "@fortawesome/free-solid-svg-icons";
 import { useNavigate } from "react-router-dom";

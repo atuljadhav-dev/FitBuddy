@@ -17,7 +17,7 @@ FitBuddy is a fitness and health tracking application designed to help users ach
 
 -   🤖 A chatbot powered by Gemini AI to answer user queries.
 -   Handles questions related to user details, diet plans, workout routines, and general fitness advice.
--   Dynamically calls functions like `UserDetail`, `DietDetail`, and `WorkoutDetail` for specific queries.
+-   Dynamically calls functions like `get_user_details`, `get_diet_details`, and `get_workout_details` for specific queries.
 
 ### 3. **Personalized Diet Plans**
 
@@ -45,18 +45,18 @@ FitBuddy is a fitness and health tracking application designed to help users ach
 
 ### **Frontend**
 
--   ![React Logo](https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg =30x30) **React.js**: For building the user interface.
--   ![Recharts Logo](https://via.placeholder.com/30x30?text=R) **Recharts**: For visualizing data (e.g., BMI charts).
--   ![CSS Logo](https://via.placeholder.com/30x30?text=CSS) **CSS**: For styling the application.
+-   <img src="https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg" width="30" height="30" /> **React.js**: For building the user interface.
+-   **Recharts**: For visualizing data (e.g., BMI charts).
+-   <img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/CSS3_logo_and_wordmark.svg" width="30" height="30" /> **CSS**: For styling the application.
 
 ### **Backend**
 
--   ![Firebase Logo](https://upload.wikimedia.org/wikipedia/commons/3/37/Firebase_Logo.svg =30x30) **Firebase Realtime Database**: For storing user data.
--   **Firebase Authentication**: For user authentication and account management.
+-   <img src="https://upload.wikimedia.org/wikipedia/commons/3/37/Firebase_Logo.svg" width="30" height="30" /> **Firebase Realtime Database**: For storing user data.
+-   <img src="https://upload.wikimedia.org/wikipedia/commons/3/37/Firebase_Logo.svg" width="30" height="30" /> **Firebase Authentication**: For user authentication and account management.
 
 ### **AI Integration**
 
--   ![Gemini AI Logo](https://via.placeholder.com/30x30?text=AI) **Gemini AI**: For generating personalized responses and recommendations.
+-   <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThr7qrIazsvZwJuw-uZCtLzIjaAyVW_ZrlEQ&s" width="30" height="30" /> **Gemini AI**: For generating personalized responses and recommendations.
 
 ---
 
@@ -64,7 +64,7 @@ FitBuddy is a fitness and health tracking application designed to help users ach
 
 ### Prerequisites
 
--   ![Node.js Logo](https://upload.wikimedia.org/wikipedia/commons/d/d9/Node.js_logo.svg =30x30) **Node.js** and npm installed on your system.
+-   <img src="https://upload.wikimedia.org/wikipedia/commons/d/d9/Node.js_logo.svg" width="50" height="30" /> **Node.js** and npm installed on your system.
 -   A Firebase project set up with Realtime Database and Authentication enabled.
 -   A Gemini AI API key.
 
@@ -132,6 +132,9 @@ FitBuddy/
 │   ├── ai/                # AI integration (Gemini AI)
 │   │   ├── ChatGptDiet.js
 │   │   ├── ChatGptWorkOut.js
+|   ├── Bot/
+|   |   ├──Bot.jsx         # AI integration (Gemini AI) for chat.
+|   |   ├──tools.jsx       # Declared functions
 │   ├── components/        # Reusable components (e.g., BMI chart, chatbot)
 │   ├── data/              # Static data (e.g., diet and workout data)
 │   ├── pages/             # Main pages (e.g., Home, SignUp, Data)
@@ -188,15 +191,9 @@ Contributions are welcome! To contribute:
 
 ---
 
-## License
-
-This project is licensed under the MIT License. See the `LICENSE` file for details.
-
----
-
 ## Contact
 
 For any questions or feedback, feel free to reach out:
 
--   **Email**: your-email@example.com
--   **GitHub**: [your-username](https://github.com/your-username)
+-   **Email**: atulj9537@gmail.com
+-   **GitHub**: [atulj4723](https://github.com/atulj4723)

@@ -1,4 +1,4 @@
-async function ChatGptDiet(dietList, diet, disease, height, weight, goal,age) {
+async function GeminiDiet(dietList, diet, disease, height, weight, goal, age) {
     try {
         const response = await fetch(
             "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" +
@@ -81,4 +81,4 @@ async function ChatGptDiet(dietList, diet, disease, height, weight, goal,age) {
     }
 }
 
-export default ChatGptDiet;
+export default GeminiDiet;

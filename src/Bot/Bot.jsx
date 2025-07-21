@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import { GoogleGenAI, Type } from "@google/genai";
 import {
     get_current_time,
@@ -7,9 +7,10 @@ import {
 } from "./tools";
 import { DataContext } from "../DataContext";
 import DietData from "../data/DietData";
- // Import custom CSS
+import WorkoutData from "../data/WorkoutData";
 
 const BotWidget = () => {
+    const last = useRef(null);
     const [open, setOpen] = useState(false);
     const [input, setInput] = useState("Hi");
     const [messages, setMessages] = useState([]);
@@ -25,6 +26,72 @@ const BotWidget = () => {
             (item) => item.time === time && tmp.includes(item.name)
         );
     };
+    const get_todays_workout = () => {
+        const date = new Date().getDay();
+        const day = [
+            "Sunday",
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+        ];
+        const dayName = day[date];
+
+        const goal = data.goal;
+        const tmp = JSON.parse(data.preferedWorkOut);
+        const today = WorkoutData.filter((item) => tmp.includes(item.name));
+
+        let todaySchedule = [];
+
+        if (dayName === "Monday") {
+            todaySchedule = today.filter(
+                (exercise) =>
+                    exercise.bodyPart === "back" ||
+                    (exercise.bodyPart === "cardio" && goal === "Loss weight")
+            );
+        } else if (dayName === "Tuesday") {
+            todaySchedule = today.filter(
+                (exercise) =>
+                    exercise.bodyPart === "lower arms" ||
+                    exercise.bodyPart === "upper arms" ||
+                    (exercise.bodyPart === "cardio" && goal === "Loss weight")
+            );
+        } else if (dayName === "Wednesday") {
+            todaySchedule = today.filter(
+                (exercise) =>
+                    exercise.bodyPart === "chest" ||
+                    (exercise.bodyPart === "cardio" && goal === "Loss weight")
+            );
+        } else if (dayName === "Thursday") {
+            todaySchedule = today.filter(
+                (exercise) =>
+                    exercise.bodyPart === "lower arms" ||
+                    exercise.bodyPart === "upper arms" ||
+                    (exercise.bodyPart === "cardio" && goal === "Loss weight")
+            );
+        } else if (dayName === "Friday") {
+            todaySchedule = today.filter(
+                (exercise) =>
+                    exercise.bodyPart === "shoulders" ||
+                    (exercise.bodyPart === "cardio" && goal === "Loss weight")
+            );
+        } else if (dayName === "Saturday") {
+            todaySchedule = today.filter(
+                (exercise) =>
+                    exercise.bodyPart === "lower legs" ||
+                    exercise.bodyPart === "neck" ||
+                    exercise.bodyPart === "waist" ||
+                    exercise.bodyPart === "upper legs" ||
+                    (exercise.bodyPart === "cardio" && goal === "Loss weight")
+            );
+        } else if (dayName === "Sunday") {
+            todaySchedule = [];
+        }
+
+        return todaySchedule;
+    };
 
     const toolFunctions = {
         get_user_details,
@@ -32,6 +99,7 @@ const BotWidget = () => {
         get_diet_details,
         get_current_time,
         get_diet_by_time,
+        get_todays_workout,
     };
 
     const ai = new GoogleGenAI({
@@ -41,8 +109,14 @@ const BotWidget = () => {
     const tools = [
         {
             functionDeclarations: [
-                { name: "get_user_details",description:"Function returns the information about current user.like age diet weight height prefered workout.", parameters: {} },
+                {
+                    name: "get_user_details",
+                    description:
+                        "Function returns the information about current user.like age diet weight height prefered workout.",
+                    parameters: {},
+                },
                 { name: "get_current_time", parameters: {} },
+                { name: "get_todays_workout", parameters: {} },
                 {
                     name: "get_workout_details",
                     parameters: {
@@ -84,7 +158,7 @@ If a valid answer cannot be generated retry using a different approach or ask th
 Always respond exactly to the user's question do not include extra or unrelated information  
 
 The get_user_details function returns current user information including age diet weight height and preferred workouts  
-The get_diet_details function supports only the following diets ${data.preferedDiet}  
+The get_diet_details function supports only the following diets ${data?.preferedDiet}  
 When calling this function ensure the diet name matches one from the above list exactly  
 
 If the user asks for a diet suggestion use the get_diet_by_time function  
@@ -93,14 +167,17 @@ This function only accepts one of the following time values
 
 Use the get_current_time function to determine the time in HH MM format and select the appropriate time category from the list above  
 
-The get_workout_details function supports only the following workouts ${data.preferedWorkOut}  
+The get_workout_details function supports only the following workouts ${data?.preferedWorkOut}  
 Make sure the workout name passed is one from this list  
 
 If the user asks can you suggest me a diet respond using the result from the get_diet_by_time function based on the current time  
 
 If the user asks who created you or who is your creator respond with  
 I was created by the FitBuddy Team
-and I am here to assist you with your diet and workout queries.`;
+and I am here to assist you with your diet and workout queries.
+
+get_todays_workout function returns the workout schedule for today based on the user's preferred workouts and fitness goal
+If the user asks what is my workout for today respond with the result from the get_todays_workout function based on the current day and user's preferred workouts and fitness goal`;
 
     const handleSendMessage = async () => {
         if (!input.trim()) return;
@@ -125,6 +202,14 @@ and I am here to assist you with your diet and workout queries.`;
             const text = chunk?.candidates?.[0]?.content?.parts?.[0]?.text;
             if (text) {
                 const words = text.split(" ");
+                if (
+                    messages.length > 0 &&
+                    messages[messages.length - 1].role === "model"
+                ) {
+                    const lastMessage =
+                        messages[messages.length - 1].parts[0].text;
+                    speak(lastMessage);
+                }
                 for (const word of words) {
                     fullMessage += word + " ";
                     setStreamingMessage(fullMessage.trim());
@@ -137,7 +222,14 @@ and I am here to assist you with your diet and workout queries.`;
                 const toolResponse = toolFunctions[name](args);
                 const toolPart = {
                     role: "user",
-                    parts: [{ functionResponse: { name, response: { result: toolResponse } } }],
+                    parts: [
+                        {
+                            functionResponse: {
+                                name,
+                                response: { result: toolResponse },
+                            },
+                        },
+                    ],
                 };
                 setMessages((prev) => [...prev, toolPart]);
                 await processAIResponse([...currentContents, toolPart]);
@@ -152,13 +244,21 @@ and I am here to assist you with your diet and workout queries.`;
         setStreamingMessage("");
         setLoading(false);
     };
+    useEffect(() => {
+        if (last.current) {
+            last.current.scrollIntoView({ behavior: "smooth" }); //move to bottom of msglist on update mmsglist
+        }
+    }, [messages, streamingMessage]);
+    const speak = (text) => {
+        const utterance = new SpeechSynthesisUtterance(text);
+        speechSynthesis.speak(utterance);
+    };
 
     return (
         <div className="bot-widget-container">
             <button className="bot-button" onClick={() => setOpen(!open)}>
-                <img src="./images/intro.png" alt="Bot" />
+                <img src="../images/intro.png" alt="Bot" />
             </button>
-
             {open && (
                 <div className="chat-window">
                     <div className="chat-header">FitBuddy AI</div>
@@ -167,12 +267,14 @@ and I am here to assist you with your diet and workout queries.`;
                             msg.parts?.[0]?.text ? (
                                 <div
                                     key={i}
-                                    className={`message ${msg.role === "user" ? "user" : "bot"}`}
-                                >
+                                    className={`message ${
+                                        msg.role === "user" ? "user" : "bot"
+                                    }`}>
                                     {msg.parts[0].text}
                                 </div>
                             ) : null
                         )}
+
                         {streamingMessage && (
                             <div className="message bot thinking">
                                 {streamingMessage}
@@ -180,9 +282,12 @@ and I am here to assist you with your diet and workout queries.`;
                         )}
                         {loading && !streamingMessage && (
                             <div className="thinking-dots">
-                                <span>.</span><span>.</span><span>.</span>
+                                <span>.</span>
+                                <span>.</span>
+                                <span>.</span>
                             </div>
                         )}
+                        <div ref={last}></div>
                     </div>
                     <div className="chat-input">
                         <input
@@ -190,7 +295,9 @@ and I am here to assist you with your diet and workout queries.`;
                             placeholder="Ask something..."
                             value={input}
                             onChange={(e) => setInput(e.target.value)}
-                            onKeyDown={(e) => e.key === "Enter" && handleSendMessage()}
+                            onKeyDown={(e) =>
+                                e.key === "Enter" && handleSendMessage()
+                            }
                         />
                         <button onClick={handleSendMessage}>Send</button>
                     </div>

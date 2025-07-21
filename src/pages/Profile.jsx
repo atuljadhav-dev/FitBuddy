@@ -9,7 +9,6 @@ const Profile = () => {
     const navigate = useNavigate();
     return (
         <div className="profile">
-            {/* <image src="" className="profile_pic"/> */}
             <h1 className="user_name">{"" || data.username}</h1>
             <pre className="user_data">Height: {data.height} cm.</pre>
             <pre className="user_data">Weight: {data.weight} kg.</pre>
@@ -19,21 +18,21 @@ const Profile = () => {
             <pre className="user_data">Goal : {data.goal}</pre>
             <pre className="user_data">
                 Disease:
-                {JSON.parse(data.disease).length == 0 ? (
+                {JSON.parse(data.disease).length === 0 ? (
                     <>healthy body</>
                 ) : (
                     JSON.parse(data.disease).join(",")
                 )}
             </pre>
             <button
-                className="profile_button"
+                className="btn2"
                 onClick={() => {
                     navigate("/data");
                 }}>
                 Edit
             </button>
             <button
-                className="profile_button"
+                className="btn2"
                 onClick={() => {
                     auth.signOut();
                 }}>

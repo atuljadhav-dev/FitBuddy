@@ -6,16 +6,16 @@ import Weight from "../components/Weight";
 import { ref, get, set } from "firebase/database";
 import { db } from "../Firebase";
 import { DataContext } from "../DataContext";
-import ChatGptDiet from "../ai/ChatGptDiet";
+import GeminiDiet from "../ai/GeminiDiet";
 import DietData from "../data/DietData";
-import Goal from "../components/Goal";
-import ChatGptWorkout from "../ai/ChatGptWorkOut";
+import GeminiWorkout from "../ai/GeminiWorkOut";
 import WorkoutData from "../data/WorkoutData";
 import { useNavigate } from "react-router-dom";
 import Gender from "../components/Gender";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPerson, faPersonDress } from "@fortawesome/free-solid-svg-icons";
 import Age from "../components/Age";
+import { toast } from "react-toastify";
 
 const Data = () => {
     const { data, setData } = useContext(DataContext);
@@ -29,9 +29,6 @@ const Data = () => {
     const [age, setAge] = useState(data.age || 0);
     const [preferedDiet, setPreferedDiet] = useState(
         JSON.parse(data.preferedDiet) || []
-    );
-    const [preferedWorkOut, setPreferedWorkOut] = useState(
-        JSON.parse(data.preferedWorkOut) || []
     );
     const navigate = useNavigate();
 
@@ -48,7 +45,6 @@ const Data = () => {
 
     // Save data to Firebase when saveData is true
     async function saveToDb(filteredDiet, filteredExercises) {
-        console.log(preferedDiet);
         set(ref(db, data.id), {
             id: data.id,
             username: data.username,
@@ -75,12 +71,12 @@ const Data = () => {
 
     const loadFilteredData = async () => {
         if (height <= 0 || weight <= 0 || age <= 0 || !diet || !gender) {
-            alert("Please fill all fields with valid values.");
+            toast.warn("Please fill all fields with valid values.");
             return;
         }
         if (weight > 0 && height > 0 && diet.length > 0 && goal.length > 0) {
             try {
-                const filteredExercises = await ChatGptWorkout(
+                const filteredExercises = await GeminiWorkout(
                     exerciseList,
                     disease,
                     height,
@@ -88,7 +84,7 @@ const Data = () => {
                     goal,
                     age
                 );
-                const filteredDiet = await ChatGptDiet(
+                const filteredDiet = await GeminiDiet(
                     dietList,
                     diet,
                     disease,
@@ -97,9 +93,10 @@ const Data = () => {
                     goal,
                     age
                 );
-        
-                setPreferedDiet(filteredDiet);
-                setPreferedWorkOut(filteredExercises);
+                if (!filteredDiet || !filteredExercises) {
+                    toast.warn("AI response is empty. Please try again.");
+                    return;
+                }
                 saveToDb(filteredDiet, filteredExercises); // Trigger Firebase save
             } catch (error) {
                 console.error("Error fetching AI data:", error.message);
@@ -136,24 +133,13 @@ const Data = () => {
                     <Age setAge={setAge} age={age} />
                 </div>
                 <Gender setGender={setGender} gender={gender} />
-
                 <Diet setDiet={setDiet} diet={diet} />
                 <div className="">
                     <Disease setDisease={setDisease} disease={disease} />
                 </div>
-                {/* <Goal setGoal={setGoal} goal={goal} /> */}
-                <div>
-                    {/* <button
-                        onClick={() => {
-                            loadFilteredData();
-                        }}>
-                        Save Data
-                    </button> */}
-                </div>
             </div>
             <div className="profile">
-                {/* <image src="" className="profile_pic"/> */}
-                {gender == "male" ? (
+                {gender === "male" ? (
                     <FontAwesomeIcon icon={faPerson} className="person" />
                 ) : (
                     <FontAwesomeIcon icon={faPersonDress} className="person" />
@@ -174,7 +160,7 @@ const Data = () => {
                     )}
                 </pre>
                 <button
-                    className="profile_button"
+                    className="btn2"
                     onClick={() => {
                         loadFilteredData();
                     }}>

@@ -39,7 +39,7 @@ const Disease = ({ disease, setDisease }) => {
                             key={idx}
                             className={`${
                                 selected ? "select" : "no"
-                            } diseaseItem`}
+                            } `}
                             onClick={() => {
                                 handle(cur);
                             }}>
@@ -56,7 +56,7 @@ const Disease = ({ disease, setDisease }) => {
                         setAddDisease(e.target.value);
                     }}
                 />
-                <button onClick={handleAdd} className="profile_button">
+                <button onClick={handleAdd} className="btn2">
                     Add
                 </button>
             </div>

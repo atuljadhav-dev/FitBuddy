@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import {
     createUserWithEmailAndPassword,
     sendEmailVerification,
@@ -6,29 +6,26 @@ import {
 import { auth, db } from "../Firebase";
 import { ref, set } from "firebase/database";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 const SignUp = () => {
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
-    const [errorMsg, setErrorMsg] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
+    const [sign, setSign] = useState(false);
     const navigate = useNavigate();
-
-    useEffect(() => {
-        setTimeout(() => {
-            setErrorMsg("");
-        }, 4000);
-    }, [errorMsg]);
     const handleSignUp = (e) => {
         e.preventDefault();
+
         if (password !== confirmPassword) {
-            setErrorMsg("Passwords do not match");
+            toast.warn("Passwords do not match");
             return;
         }
         if (password.length < 8) {
-            setErrorMsg("Password must be at least 8 characters long.");
+            toast.warn("Password must be at least 8 characters long.");
             return;
         }
+        setSign(true);
         createUserWithEmailAndPassword(auth, email, password)
             .then((userCredential) => {
                 const user = userCredential.user;
@@ -45,29 +42,31 @@ const SignUp = () => {
                 });
                 sendEmailVerification(user);
                 //add toastify to display email verification link is sent
-                alert("Email verification link has been sent.");
+                toast.info("Email verification link has been sent.");
+                setSign(false);
                 auth.signOut();
                 navigate("/login"); // Redirect to login page after sign up
             })
             .catch((error) => {
                 switch (error.code) {
                     case "auth/email-already-in-use":
-                        setErrorMsg("Email is already in use.");
+                        toast.warn("Email is already in use.");
                         break;
                     case "auth/invalid-email":
-                        setErrorMsg("Invalid email address.");
+                        toast.warn("Invalid email address.");
                         break;
                     case "auth/weak-password":
-                        setErrorMsg(
+                        toast.warn(
                             "Password is too weak. Please choose a stronger password."
                         );
                         break;
                     case "auth/missing-email":
-                        setErrorMsg("Email is required.");
+                        toast.warn("Email is required.");
                         break;
                     default:
-                        setErrorMsg("An error occurred. Please try again.");
+                        toast.error("An error occurred. Please try again.");
                 }
+                setSign(false);
             });
     };
     return (
@@ -109,9 +108,12 @@ const SignUp = () => {
                     setConfirmPassword(e.target.value);
                 }}
             />
-            <p>{errorMsg}</p>
-            <button className="login_button" onClick={(e) => handleSignUp(e)}>
-                <b>SIGN UP</b>
+
+            <button
+                className="btn"
+                disabled={sign}
+                onClick={(e) => handleSignUp(e)}>
+                {!sign ? "SIGN UP" : "Signing up... "}
             </button>
         </div>
     );
