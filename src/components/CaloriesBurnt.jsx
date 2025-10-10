@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { PieChart, Pie, Cell } from "recharts";
 
 const COLORS = ["#00ff00", "#fff"];

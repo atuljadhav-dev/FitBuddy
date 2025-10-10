@@ -10,9 +10,8 @@ const FoodDisplay = () => {
     const { data, setData } = useContext(DataContext);
     console.log("data", data);
     const diet = JSON.parse(data.dietIntake);
-    const food = DietData.find((item) => item.id == id);
+    const food = DietData.find((item) => item.id === id);
     const [count, setCount] = useState(diet[id] || 0);
-    const array = Object.keys(diet);
     const saveToDb = (id, count) => {
         diet[id] = count;
         update(ref(db, data.id), {
@@ -49,9 +48,7 @@ const FoodDisplay = () => {
                 <img className="diet_img" src={`.${food.image}`} alt="" />
                 <h1 className="diet_h">{food.name.replace(/_/g, " ")}</h1>
                 <h2 className="diet_h1">category (veg/non): {food.type}</h2>
-                <h2 className="diet_h1">
-                    Food calaries: {food.calories} cal.
-                </h2>
+                <h2 className="diet_h1">Food calaries: {food.calories} cal.</h2>
                 <h2 className="diet_h1">proteins: {food.protein_g} gram</h2>
                 <h2 className="diet_h1">
                     carbohydrates: {food.carbohydrates_total_g} gram

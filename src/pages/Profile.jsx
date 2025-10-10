@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { auth } from "../Firebase";
 
 const Profile = () => {
-    const { data, setData } = useContext(DataContext);
+    const { data } = useContext(DataContext);
 
     const navigate = useNavigate();
     return (

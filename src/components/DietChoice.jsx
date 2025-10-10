@@ -12,7 +12,7 @@ const Diet = ({ setDiet, diet }) => {
             <div className="diet">
                 <div
                     className={`${
-                        diet == "vegeatarian" ? "select" : "no"
+                        diet === "vegeatarian" ? "select" : "no"
                     } vegeaterian `}
                     onClick={() => {
                         setDiet("vegeatarian");
@@ -22,7 +22,7 @@ const Diet = ({ setDiet, diet }) => {
                 </div>
                 <div
                     className={`${
-                        diet == "nonvegeatarian" ? "select" : "no"
+                        diet === "nonvegeatarian" ? "select" : "no"
                     } nonvegeaterian `}
                     onClick={() => {
                         setDiet("nonvegeatarian");
@@ -35,7 +35,7 @@ const Diet = ({ setDiet, diet }) => {
                 </div>
                 <div
                     className={`${
-                        diet == "eggeatarian" ? "select" : "no"
+                        diet === "eggeatarian" ? "select" : "no"
                     } eggeaterian `}
                     onClick={() => {
                         setDiet("eggeatarian");

@@ -14,7 +14,7 @@ const Disease = ({ disease, setDisease }) => {
         if (disease.includes(item)) {
             setDisease(
                 disease.filter((cur) => {
-                    return cur != item;
+                    return cur !== item;
                 })
             );
         } else {

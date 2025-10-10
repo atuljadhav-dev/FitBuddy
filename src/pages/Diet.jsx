@@ -9,10 +9,10 @@ const Diet = () => {
         JSON.parse(preferedDiet).includes(item.name)
     );
     const finalData = actualData.filter((food) => {
-        if (diet == "vegeatarian") {
-            return food.type == "vegeatarian";
-        } else if (diet == "eggeatarian") {
-            return food.type == "vegeatarian" || food.type == "eggeatarian";
+        if (diet === "vegeatarian") {
+            return food.type === "vegeatarian";
+        } else if (diet === "eggeatarian") {
+            return food.type === "vegeatarian" || food.type === "eggeatarian";
         } else {
             return true;
         }
@@ -27,7 +27,7 @@ const Diet = () => {
     const [dataNo, setDataNo]=useState(0);
     const handleClick = (time) => {
         setShowTime(time);
-        const filteredData = finalData.filter((food) => food.time == time);
+        const filteredData = finalData.filter((food) => food.time === time);
         setShowData(filteredData);
     };
     return (
@@ -35,7 +35,7 @@ const Diet = () => {
             <div className="diet_time">
                 {uniqueTimes.map((time, index) => {
                     return (
-                        <div className={`diet_time1 ${dataNo==index?"active":""}`} key={index}
+                        <div className={`diet_time1 ${dataNo===index?"active":""}`} key={index}
                             onClick={() => {
                                 handleClick(time);
                                 setDataNo(index);
