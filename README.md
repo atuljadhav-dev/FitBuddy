@@ -1,199 +1,195 @@
-# ![FitBuddy Logo](https://github.com/atulj4723/FitBuddy/blob/main/public/images/intro.jpg)
+# FitBuddy — Your Personal Fitness Companion
 
-**Your Personal Fitness Companion**
-
-FitBuddy is a fitness and health tracking application designed to help users achieve their fitness goals. It provides personalized workout plans, diet recommendations, and progress tracking based on user input such as height, weight, age, gender, and fitness goals. The app also features an AI-powered chatbot to answer user queries and provide tailored advice.
-
----
+FitBuddy is a React-based fitness and health tracking application that helps users organize their fitness journey. Users can create an account, enter personal and health details, receive AI-assisted diet and workout recommendations, track nutrition-related activity, and ask a fitness chatbot questions about diet and exercise.
 
 ## Features
 
-### 1. **User Profile Management**
+- **User Authentication:** Sign up and log in using Firebase Authentication.
+- **Personal Fitness Profile:** Save age, height, weight, gender, dietary preference, health conditions, and fitness goals.
+- **BMI Calculation:** Calculate BMI based on height and weight and suggest a fitness goal — gain weight, lose weight, or maintain weight.
+- **AI-Powered Diet Recommendations:** Use Google Gemini AI to filter diet options based on user profile, dietary preferences, health conditions, and fitness goals.
+- **AI-Powered Workout Recommendations:** Generate personalized exercise recommendations based on the user's profile, health conditions, and fitness goals.
+- **Diet Plans:** Explore recommended food items and view their nutritional information.
+- **Workout Plans:** Browse recommended exercises and view workout details.
+- **Fitness Activity Dashboard:** Monitor BMI and calorie-related information through visualizations.
+- **Daily Workout Schedule:** View workout recommendations organized according to the current day.
+- **AI Fitness Chatbot:** Ask questions about fitness, diet, and workouts. The chatbot can retrieve relevant diet and exercise information using application tools.
+- **Profile Management:** View and update personal fitness information.
 
--   🧍‍♂️ Users can input their personal details such as height, weight, age, gender, and fitness goals.
--   📊 The app calculates BMI and suggests a fitness goal (e.g., Gain Weight, Lose Weight, Maintain Weight).
+> **Disclaimer:** AI-generated diet and workout recommendations are for informational purposes only and should not replace professional medical advice. Users with existing health conditions should consult a qualified healthcare professional before making significant lifestyle changes.
 
-### 2. **AI-Powered Chatbot**
+## Tech Stack
 
--   🤖 A chatbot powered by Gemini AI to answer user queries.
--   Handles questions related to user details, diet plans, workout routines, and general fitness advice.
--   Dynamically calls functions like `get_user_details`, `get_diet_details`, and `get_workout_details` for specific queries.
+| Category | Technologies |
+|---|---|
+| Frontend | React.js 19, JavaScript, CSS |
+| Routing | React Router |
+| Authentication | Firebase Authentication |
+| Database | Firebase Realtime Database |
+| AI Integration | Google Gemini API |
+| Data Visualization | Recharts |
+| UI Libraries | Font Awesome, React Toastify |
 
-### 3. **Personalized Diet Plans**
+## Application Workflow
 
--   🥗 Provides diet recommendations based on user input and health conditions.
--   Integrates with Gemini AI to generate tailored diet suggestions.
+1. **Create an Account:** Register or log in using Firebase Authentication.
+2. **Complete Your Profile:** Enter personal details such as age, height, weight, gender, dietary preference, and health conditions.
+3. **Calculate Fitness Goal:** The application calculates BMI and suggests a suitable fitness goal.
+4. **Generate Recommendations:** Gemini AI filters the available diet and workout data according to the user's profile.
+5. **Save User Data:** Store profile information and selected recommendations in Firebase Realtime Database.
+6. **Explore Fitness Features:** Access diet plans, workout recommendations, daily schedules, fitness activity tracking, and the AI chatbot.
 
-### 4. **Workout Recommendations**
-
--   🏋️ Suggests workout routines based on user fitness goals and health conditions.
--   Displays detailed workout instructions, target muscles, and required equipment.
-
-### 5. **Progress Tracking**
-
--   📈 Tracks user progress over time, including weight, BMI, and fitness goals.
--   Allows users to update their details and view historical data.
-
-### 6. **Interactive UI**
-
--   🖥️ A user-friendly interface with responsive design.
--   Features a chatbot interface for seamless interaction.
-
----
-
-## Technologies Used
-
-### **Frontend**
-
--   <img src="https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg" width="30" height="30" /> **React.js**: For building the user interface.
--   **Recharts**: For visualizing data (e.g., BMI charts).
--   <img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/CSS3_logo_and_wordmark.svg" width="30" height="30" /> **CSS**: For styling the application.
-
-### **Backend**
-
--   <img src="https://upload.wikimedia.org/wikipedia/commons/3/37/Firebase_Logo.svg" width="30" height="30" /> **Firebase Realtime Database**: For storing user data.
--   <img src="https://upload.wikimedia.org/wikipedia/commons/3/37/Firebase_Logo.svg" width="30" height="30" /> **Firebase Authentication**: For user authentication and account management.
-
-### **AI Integration**
-
--   <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThr7qrIazsvZwJuw-uZCtLzIjaAyVW_ZrlEQ&s" width="30" height="30" /> **Gemini AI**: For generating personalized responses and recommendations.
-
----
-
-## Installation
+## Getting Started
 
 ### Prerequisites
 
--   <img src="https://upload.wikimedia.org/wikipedia/commons/d/d9/Node.js_logo.svg" width="50" height="30" /> **Node.js** and npm installed on your system.
--   A Firebase project set up with Realtime Database and Authentication enabled.
--   A Gemini AI API key.
+Make sure you have the following installed or configured:
 
-### Steps
+- Node.js
+- npm
+- A Firebase project
+- Firebase Authentication with Email/Password enabled
+- Firebase Realtime Database
+- A Google Gemini API key
 
-1. Clone the repository:
+### 1. Clone the Repository
 
-    ```bash
-    git clone https://github.com/your-username/FitBuddy.git
-    cd FitBuddy
-    ```
+```bash
+git clone https://github.com/atuljadhav-dev/FitBuddy.git
+cd FitBuddy
+```
 
-2. Install dependencies:
+### 2. Install Dependencies
 
-    ```bash
-    npm install
-    ```
+```bash
+npm install
+```
 
-3. Create a `.env` file in the root directory and add the following:
+### 3. Configure Environment Variables
 
-    ```env
-    REACT_APP_FIREBASE_API_KEY=your_firebase_api_key
-    REACT_APP_FIREBASE_AUTH_DOMAIN=your_firebase_auth_domain
-    REACT_APP_FIREBASE_DATABASE_URL=your_firebase_database_url
-    REACT_APP_FIREBASE_PROJECT_ID=your_firebase_project_id
-    REACT_APP_FIREBASE_STORAGE_BUCKET=your_firebase_storage_bucket
-    REACT_APP_FIREBASE_MESSAGING_SENDER_ID=your_firebase_messaging_sender_id
-    REACT_APP_FIREBASE_APP_ID=your_firebase_app_id
-    REACT_APP_GOOGLE_API_KEY=your_gemini_ai_api_key
-    ```
+Create a `.env` file in the root directory and add your Firebase and Gemini API credentials.
 
-4. Start the development server:
+```env
+# Firebase Configuration
+REACT_APP_API_KEY=your_firebase_api_key
+REACT_APP_AUTH_DOMAIN=your_firebase_auth_domain
+REACT_APP_databaseURL=your_firebase_realtime_database_url
+REACT_APP_PROJECT_ID=your_firebase_project_id
+REACT_APP_STORAGE_BUCKET=your_firebase_storage_bucket
+REACT_APP_MESSAGING_SENDER_ID=your_firebase_messaging_sender_id
+REACT_APP_APP_ID=your_firebase_app_id
+REACT_APP_MEASUREMENT_ID=your_firebase_measurement_id
 
-    ```bash
-    npm start
-    ```
+# Google Gemini API
+REACT_APP_GOOGLE_API_KEY=your_gemini_api_key
+```
 
-5. Open [http://localhost:3000](http://localhost:3000) in your browser.
+Replace the placeholder values with your actual Firebase project configuration and Gemini API key.
 
----
+**Security Note:** Create React App exposes `REACT_APP_*` environment variables in the browser bundle. This means the Gemini API key used by the current frontend implementation should not be considered secret. For production, move Gemini API requests to a backend service, implement authentication and rate limiting, and apply appropriate API key restrictions. Never commit your actual `.env` file.
 
-## Usage
+### 4. Run the Application
 
-1. **Sign Up**:
+```bash
+npm start
+```
 
-    - Create an account using your email and password.
-    - Fill in your personal details (height, weight, age, gender, etc.).
+Open your browser and visit:
 
-2. **Explore Features**:
+```text
+http://localhost:3000
+```
 
-    - Use the chatbot to ask questions about your fitness, diet, or workouts.
-    - View personalized diet and workout recommendations.
+### 5. Create a Production Build
 
-3. **Track Progress**:
-    - Update your details regularly to track your progress.
-    - Use the BMI chart and other visualizations to monitor your fitness journey.
-
----
+```bash
+npm run build
+```
 
 ## Project Structure
 
-```
+```text
 FitBuddy/
+│
+├── public/                     # Static assets
+│
 ├── src/
-│   ├── ai/                # AI integration (Gemini AI)
-│   │   ├── ChatGptDiet.js
-│   │   ├── ChatGptWorkOut.js
-|   ├── Bot/
-|   |   ├──Bot.jsx         # AI integration (Gemini AI) for chat.
-|   |   ├──tools.jsx       # Declared functions
-│   ├── components/        # Reusable components (e.g., BMI chart, chatbot)
-│   ├── data/              # Static data (e.g., diet and workout data)
-│   ├── pages/             # Main pages (e.g., Home, SignUp, Data)
-│   ├── App.js             # Main application file
-│   ├── Firebase.js        # Firebase configuration
-│   ├── index.js           # Entry point
-├── public/                # Static assets
-├── .env                   # Environment variables
-├── package.json           # Project dependencies
+│   ├── ai/
+│   │   ├── GeminiDiet.js       # AI-based diet filtering
+│   │   └── GeminiWorkOut.js    # AI-based workout filtering
+│   │
+│   ├── Bot/
+│   │   ├── Bot.jsx             # AI fitness chatbot
+│   │   └── tools.jsx           # Chatbot tools and data lookup
+│   │
+│   ├── components/             # Reusable UI components
+│   │
+│   ├── data/
+│   │   ├── DietData.js         # Diet information
+│   │   └── WorkoutData.js      # Workout information
+│   │
+│   ├── pages/                  # Application pages
+│   │
+│   ├── App.js                  # Main application and routing
+│   ├── App.css                 # Application styles
+│   ├── DataContext.jsx         # Shared application state
+│   ├── Firebase.jsx            # Firebase configuration
+│   └── index.js                # Application entry point
+│
+├── .env                        # Environment variables
+├── package.json
+└── README.md
 ```
 
----
+## Available Scripts
 
-## Features in Detail
+| Command | Description |
+|---|---|
+| `npm start` | Starts the development server |
+| `npm test` | Runs the test suite |
+| `npm run build` | Creates an optimized production build |
+| `npm run eject` | Ejects the Create React App configuration |
 
-### **1. AI-Powered Chatbot**
+## Configuration Notes
 
--   The chatbot can answer questions like:
-    -   "What is my BMI?"
-    -   "Tell me about oats."
-    -   "What is bench press?"
--   Uses Gemini AI for general queries and fallback responses.
-
-### **2. Personalized Diet Plans**
-
--   Recommends diets based on user input and health conditions.
--   Displays detailed nutritional information for each diet item.
-
-### **3. Workout Recommendations**
-
--   Suggests workouts tailored to user goals (e.g., weight loss, muscle gain).
--   Provides step-by-step instructions for each workout.
-
----
+- Enable Firebase Authentication and Realtime Database in your Firebase project.
+- Configure Firebase database security rules to ensure users can access only authorized data.
+- User profile and recommendation data are stored under the authenticated user's database key.
+- Gemini AI functions expect JSON array responses and parse them before saving recommendations.
+- The chatbot includes tools to retrieve diet details, workout details, and the current time.
 
 ## Contributing
 
-Contributions are welcome! To contribute:
+Contributions, suggestions, and improvements are welcome!
 
-1. Fork the repository.
+1. Fork this repository.
 2. Create a new branch:
-    ```bash
-    git checkout -b feature-name
-    ```
+
+   ```bash
+   git checkout -b feature/your-feature
+   ```
+
 3. Commit your changes:
-    ```bash
-    git commit -m "Add feature-name"
-    ```
-4. Push to the branch:
-    ```bash
-    git push origin feature-name
-    ```
-5. Open a pull request.
+
+   ```bash
+   git commit -m "Add your feature"
+   ```
+
+4. Push your branch:
+
+   ```bash
+   git push origin feature/your-feature
+   ```
+
+5. Open a Pull Request with a description of your changes.
+
+## Author
+
+**Atul Jadhav**
+
+- GitHub: [@atuljadhav-dev](https://github.com/atuljadhav-dev)
+- Portfolio: [atuljadhav.dev](https://atuljadhav.dev)
 
 ---
 
-## Contact
-
-For any questions or feedback, feel free to reach out:
-
--   **Email**: atulj9537@gmail.com
--   **GitHub**: [atulj4723](https://github.com/atulj4723)
+If you find this project useful, consider giving the repository a ⭐ on GitHub!
